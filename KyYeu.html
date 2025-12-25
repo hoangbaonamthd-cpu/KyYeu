@@ -1,0 +1,55 @@
+import streamlit as st
+
+# Cấu hình trang
+st.set_page_config(page_title="Thư Mời Kỷ Yếu - Hoàng Bảo Nam", layout="centered")
+
+# Giao diện CSS tùy chỉnh cho sang trọng (Black & Gold)
+st.markdown("""
+    <style>
+    .main { background-color: #000000; color: #ffffff; }
+    .stButton>button {
+        background-color: #ffd700; color: black;
+        border-radius: 10px; font-weight: bold; width: 100%;
+    }
+    .title-font { font-family: 'Dancing Script', cursive; color: #ffd700; font-size: 3.5rem; text-align: center; }
+    .content-font { font-size: 1.2rem; line-height: 1.8; color: #cccccc; }
+    </style>
+    """, unsafe_allow_html=True)
+
+# Kiểm tra trạng thái mở thiệp
+if 'opened' not in st.session_state:
+    st.session_state.opened = False
+
+if not st.session_state.opened:
+    st.markdown("<h1 class='title-font'>The Graduation</h1>", unsafe_allow_html=True)
+    name = st.text_input("Nhập tên người nhận:", placeholder="Ví dụ: Dương Thị Ngọc Chi")
+    
+    if st.button("Mở Thư Mời ✉️"):
+        if name:
+            st.session_state.name = name
+            st.session_state.opened = True
+            st.rerun()
+        else:
+            st.error("Vui lòng nhập tên nhé!")
+else:
+    # Nội dung thiệp dựa trên thông tin Nam cung cấp
+    st.markdown("<p style='text-align: center; color: #666;'>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</p>", unsafe_allow_html=True)
+    st.markdown("<h1 class='title-font'>Thư Mời Kỷ Yếu</h1>", unsafe_allow_html=True)
+    st.write(f"**Kính gửi bạn:** {st.session_state.name}")
+    
+    st.markdown(f"""
+    <div class='content-font'>
+    Tôi tên là: <b>Hoàng Bảo Nam</b>. <br>
+    Tôi là học sinh lớp <b>12 Lý trường THPT Chuyên Hưng Yên</b>. <br><br>
+    Tôi làm thiệp này để kính mời bạn đến dự lễ kỉ yếu của tôi. 
+    Sự hiện diện của bạn sẽ là niềm vui lớn đối với tôi. <br><br>
+    <i>Rất mong bạn có thể tham gia. Tôi xin chân thành cảm ơn!</i>
+    </div>
+    """, unsafe_allow_html=True)
+
+    # Chèn nhạc bằng thẻ audio
+    st.audio("nhac.mp3", format="audio/mp3", autoplay=True)
+    
+    if st.button("Quay lại"):
+        st.session_state.opened = False
+        st.rerun()
